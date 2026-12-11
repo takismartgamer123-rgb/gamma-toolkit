@@ -26,7 +26,8 @@ Package: raymothfm
 Architecture: any
 Depends:
  ${shlibs:Depends},
- ${misc:Depends},
+ ${misc:Depends}
+Recommends:
  p7zip-full | 7zip,
  zstd,
  xz-utils
