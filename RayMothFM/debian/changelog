@@ -1,0 +1,6 @@
+raymothfm (2026.08.28+gamma1) bookworm; urgency=medium
+
+  * Import the Gamma Linux fork into Gamma Toolkit.
+  * Add initial Debian packaging for Bookworm-compatible builds.
+
+ -- Gamma Linux Team <founder@mail.gamma-linux.is-local.org>  Fri, 11 Dec 2026 12:00:00 +0100

@@ -1,0 +1,17 @@
+#!/usr/bin/make -f
+
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+export DEB_CXXFLAGS_MAINT_APPEND = -Wall -Wextra -Wpedantic
+
+%:
+	dh $@
+
+override_dh_auto_build:
+	$(MAKE) -C code
+
+override_dh_auto_clean:
+	$(MAKE) -C code clean
+
+override_dh_auto_install:
+	install -D -m 0755 code/raymothfm debian/tmp/usr/bin/raymothfm
+	install -D -m 0644 debian/raymothfm.desktop debian/tmp/usr/share/applications/raymothfm.desktop

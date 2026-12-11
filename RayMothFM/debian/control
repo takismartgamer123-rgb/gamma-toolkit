@@ -1,0 +1,36 @@
+Source: raymothfm
+Section: utils
+Priority: optional
+Maintainer: Gamma Linux Team <founder@mail.gamma-linux.is-local.org>
+Build-Depends:
+ debhelper-compat (= 13),
+ g++,
+ make,
+ pkg-config,
+ libarchive-dev,
+ libmagic-dev,
+ libvips-dev,
+ libssl-dev,
+ zlib1g-dev,
+ libx11-dev,
+ libglfw3-dev,
+ libxcursor-dev,
+ libxi-dev,
+ libxinerama-dev,
+ libxrandr-dev
+Standards-Version: 4.6.2
+Rules-Requires-Root: no
+Homepage: https://github.com/takismartgamer123-rgb/RaymothFM
+
+Package: raymothfm
+Architecture: any
+Depends:
+ ${shlibs:Depends},
+ ${misc:Depends}
+Recommends:
+ p7zip-full | 7zip,
+ zstd,
+ xz-utils
+Description: fast Raylib-based graphical file manager
+ RayMothFM is a keyboard-friendly Linux file manager with tabs,
+ multiple view modes, archive handling, image tools and XDG integration.

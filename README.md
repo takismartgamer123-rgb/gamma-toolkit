@@ -11,6 +11,7 @@ Gamma Toolkit is a monorepo for the standalone desktop utilities developed for t
 | **GGAPT** | [GGAPT/](GGAPT/) | Graphical front end for APT package management | Scaffold; source import pending |
 | **Gamma Control Center** | [Gamma-Control-Center/](Gamma-Control-Center/) | Central place for Gamma desktop and system settings | Scaffold; source import pending |
 | **Gamma Top** | [Gamma-Top/](Gamma-Top/) | Full graphical system monitor for Linux | Scaffold; implementation pending |
+| **RayMothFM** | [RayMothFM/](RayMothFM/) | Fast C++20/Raylib file manager | Source imported; Debian packaging scaffold added |
 
 The status is intentionally explicit: creating this workspace does not mean the existing application source code has already been imported.
 
@@ -21,6 +22,9 @@ Gamma-Toolkit/
 ├── GGAPT/
 ├── Gamma-Control-Center/
 ├── Gamma-Top/
+├── RayMothFM/
+│   ├── code/
+│   └── debian/
 ├── shared/
 ├── docs/
 ├── .github/
@@ -43,7 +47,7 @@ Gamma-Toolkit/
 
 ## Build and releases
 
-Each application will document its own dependencies and build instructions in its directory. CI workflows and release automation will be added after the real source trees and packaging metadata have been imported and verified. This avoids publishing workflows that pretend to build code that is not present yet.
+Each application documents its own dependencies and build instructions in its directory. RayMothFM now has an initial Debian packaging scaffold and an amd64/i386 Bookworm build workflow; the first workflow run is still required before treating those targets as verified. Other applications will receive CI and release automation as their source trees are imported.
 
 Release tags use an application prefix so versions do not collide:
 
