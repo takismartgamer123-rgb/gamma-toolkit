@@ -9,6 +9,7 @@ Gamma Toolkit
 ├── GGAPT                 -> standalone package and release
 ├── Gamma-Control-Center  -> standalone package and release
 ├── Gamma-Top             -> standalone package and release
+├── RayMothFM             -> C++20/Raylib file manager and Debian package
 └── shared                -> optional, carefully scoped common code
 ```
 

@@ -1,0 +1,77 @@
+name: RayMothFM build
+
+on:
+  push:
+    branches:
+      - main
+      - integration/raymothfm
+    paths:
+      - "RayMothFM/**"
+      - ".github/workflows/raymothfm-build.yml"
+  pull_request:
+    paths:
+      - "RayMothFM/**"
+      - ".github/workflows/raymothfm-build.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build on Debian 12 (${{ matrix.arch }})
+    runs-on: ubuntu-22.04
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [amd64, i386]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build in native Debian userspace
+        env:
+          TARGET_ARCH: ${{ matrix.arch }}
+        run: |
+          set -euo pipefail
+          mkdir -p build-output
+          docker run --rm --platform "linux/${TARGET_ARCH}" \
+            -e TARGET_ARCH="${TARGET_ARCH}" \
+            -v "${PWD}:/workspace" \
+            -w /workspace \
+            debian:bookworm-slim bash -euxo pipefail -c '
+              apt-get update
+              DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+                build-essential cmake git pkg-config ca-certificates \
+                libarchive-dev libmagic-dev libvips-dev libssl-dev zlib1g-dev \
+                libx11-dev libglfw3-dev libxcursor-dev libxi-dev \
+                libxinerama-dev libxrandr-dev
+              git clone --depth 1 https://github.com/raysan5/raylib.git /tmp/raylib
+              cmake -S /tmp/raylib -B /tmp/raylib/build \
+                -DCMAKE_BUILD_TYPE=Release \
+                -DBUILD_EXAMPLES=OFF \
+                -DBUILD_GAMES=OFF \
+                -DBUILD_SHARED_LIBS=OFF
+              cmake --build /tmp/raylib/build --parallel 2
+              cmake --install /tmp/raylib/build
+              ldconfig
+              make -C RayMothFM/code -j2
+              test -x RayMothFM/code/raymothfm
+              file RayMothFM/code/raymothfm
+              RayMothFM/code/raymothfm --help
+              ldd RayMothFM/code/raymothfm
+              if ldd RayMothFM/code/raymothfm | grep -q "not found"; then
+                echo "Missing runtime library"
+                exit 1
+              fi
+              install -D -m 0755 RayMothFM/code/raymothfm \
+                "build-output/raymothfm-${TARGET_ARCH}"
+            '
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: raymothfm-bookworm-${{ matrix.arch }}
+          path: build-output/raymothfm-${{ matrix.arch }}
+          if-no-files-found: error

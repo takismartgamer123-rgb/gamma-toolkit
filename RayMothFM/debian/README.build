@@ -1,0 +1,11 @@
+# Debian build notes
+
+The application links against Raylib. Debian 12 (Bookworm) does not provide the Raylib development package in its standard archive, so a plain `dpkg-buildpackage` on Bookworm will not work until Gamma provides a separately packaged Raylib build dependency.
+
+The initial CI workflow bootstraps Raylib from its upstream Git repository, then builds RayMothFM in Debian 12 userspaces for amd64 and i386. This is a compatibility/build check, not yet a reproducible Debian source-package build: the Raylib revision is currently not pinned.
+
+Before publishing a `.deb` to the Gamma APT repository:
+1. Pin and record a tested Raylib release or commit.
+2. Decide whether to publish a `gamma-raylib` development/runtime package or maintain a controlled build bootstrap.
+3. Confirm the final binary's shared-library dependencies with `dpkg-shlibdeps` and test installation on clean Bookworm i386 and amd64 systems.
+4. Run `lintian` and install/remove/upgrade tests.
