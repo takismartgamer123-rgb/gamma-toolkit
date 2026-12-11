@@ -47,7 +47,7 @@ Gamma-Toolkit/
 
 ## Build and releases
 
-Each application will document its own dependencies and build instructions in its directory. CI workflows and release automation will be added after the real source trees and packaging metadata have been imported and verified. This avoids publishing workflows that pretend to build code that is not present yet.
+Each application documents its own dependencies and build instructions in its directory. RayMothFM now has an initial Debian packaging scaffold and an amd64/i386 Bookworm build workflow; the first workflow run is still required before treating those targets as verified. Other applications will receive CI and release automation as their source trees are imported.
 
 Release tags use an application prefix so versions do not collide:
 
